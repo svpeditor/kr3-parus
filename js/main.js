@@ -64,9 +64,9 @@ if (filtersButton) {
     });
 }
 
-// Тёмная тема и размер шрифта
+// Тёмная тема и версия для слабовидящих
 const themeButton = document.querySelector('[data-theme-toggle]');
-const fontButton = document.querySelector('[data-font-toggle]');
+const a11yButton = document.querySelector('[data-a11y-toggle]');
 
 function applyTheme(theme) {
     if (theme === 'dark') {
@@ -76,23 +76,22 @@ function applyTheme(theme) {
     }
     if (themeButton) {
         themeButton.setAttribute('aria-pressed', theme === 'dark');
-        themeButton.textContent = theme === 'dark' ? 'Светлая' : 'Тёмная';
     }
 }
 
-function applyFont(font) {
-    if (font === 'large') {
-        document.documentElement.setAttribute('data-font', 'large');
+function applyA11y(enabled) {
+    if (enabled) {
+        document.documentElement.setAttribute('data-a11y', 'true');
     } else {
-        document.documentElement.removeAttribute('data-font');
+        document.documentElement.removeAttribute('data-a11y');
     }
-    if (fontButton) {
-        fontButton.setAttribute('aria-pressed', font === 'large');
+    if (a11yButton) {
+        a11yButton.setAttribute('aria-pressed', enabled);
     }
 }
 
 applyTheme(localStorage.getItem('parus_theme') || 'light');
-applyFont(localStorage.getItem('parus_font') || 'normal');
+applyA11y(localStorage.getItem('parus_a11y') === 'true');
 
 if (themeButton) {
     themeButton.addEventListener('click', function () {
@@ -102,11 +101,11 @@ if (themeButton) {
     });
 }
 
-if (fontButton) {
-    fontButton.addEventListener('click', function () {
-        const next = document.documentElement.getAttribute('data-font') === 'large' ? 'normal' : 'large';
-        localStorage.setItem('parus_font', next);
-        applyFont(next);
+if (a11yButton) {
+    a11yButton.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-a11y') !== 'true';
+        localStorage.setItem('parus_a11y', next ? 'true' : 'false');
+        applyA11y(next);
     });
 }
 

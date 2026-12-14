@@ -714,7 +714,7 @@ display: none не используем, иначе до неё нельзя д�
 }
 
 /* ===============================
-13. Логотип, силуэт ЛК, доработки и тёмная тема
+13. Логотип, значки в шапке, доработки, тёмная тема и версия для слабовидящих
 =============================== */
 
 .site-header__logo {
@@ -730,35 +730,83 @@ display: none не используем, иначе до неё нельзя д�
 }
 
 .site-header__controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.site-nav__link--profile {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    margin-left: auto;
 }
 
-.site-nav__profile-icon {
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-accent);
+}
+
+.icon-btn[aria-pressed="true"],
+.icon-btn--active {
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.icon-btn svg {
     width: 20px;
     height: 20px;
-    flex-shrink: 0;
+    display: block;
 }
 
-@media (min-width: 1024px) {
-    .site-nav__profile-text {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
+.icon-btn .icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .icon-btn .icon-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .icon-btn .icon-sun {
+    display: block;
+}
+
+@media (max-width: 1023px) {
+    .site-nav {
+        order: 4;
     }
+}
+
+/* Перекрываем конфликтующий класс .modal из Bootstrap для нативного <dialog> */
+dialog.modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-width: calc(100% - 32px);
+    width: 560px;
+    display: none;
+    overflow: visible;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+dialog.modal[open] {
+    display: block;
 }
 
 .scroll-progress {
@@ -768,7 +816,7 @@ display: none не используем, иначе до неё нельзя д�
     width: 0%;
     height: 3px;
     background-color: var(--color-primary);
-    z-index: 200;
+    z-index: 1200;
 }
 
 .back-to-top {
@@ -776,11 +824,13 @@ display: none не используем, иначе до неё нельзя д�
     right: 20px;
     bottom: 20px;
     display: none;
-    z-index: 150;
+    z-index: 1050;
 }
 
 .back-to-top--visible {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .water-conditions {
@@ -829,7 +879,8 @@ display: none не используем, иначе до неё нельзя д�
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 10px;
+    padding: 5px 10px;
+    color: var(--color-text);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     text-decoration: none;
@@ -838,38 +889,119 @@ display: none не используем, иначе до неё нельзя д�
 }
 
 .social-link:hover {
+    color: var(--color-primary);
     border-color: var(--color-primary);
     background-color: var(--color-surface-accent);
 }
 
-:root[data-font="large"] body {
-    font-size: 18px;
-}
-
+/* Тёмная тема */
 :root[data-theme="dark"] {
-    --color-bg: #12161c;
+    --color-bg: #0f141a;
     --color-text: #e6edf3;
     --color-muted: #9fb0c0;
     --color-primary: #58a6ff;
     --color-primary-dark: #79c0ff;
-    --color-border: #30363d;
-    --color-field: #5a6570;
-    --color-surface: #1b222c;
-    --color-surface-accent: #1d2d44;
-    --color-white: #161b22;
+    --color-border: #2d3640;
+    --color-field: #4b5563;
+    --color-surface: #161d26;
+    --color-surface-accent: #1b2838;
+    --color-white: #161d26;
+    --bs-body-bg: #0f141a;
+    --bs-body-color: #e6edf3;
+    --bs-border-color: #2d3640;
 }
 
 :root[data-theme="dark"] .button--primary {
-    color: #0d1117;
+    color: #0b0f14;
+}
+
+:root[data-theme="dark"] .button--secondary {
+    color: var(--color-primary);
+    background-color: var(--color-surface);
 }
 
 :root[data-theme="dark"] .site-nav__link:hover {
-    color: #0d1117;
+    color: #0b0f14;
+}
+
+:root[data-theme="dark"] .breadcrumb-item,
+:root[data-theme="dark"] .breadcrumb-item.active,
+:root[data-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--color-muted);
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .contact-card,
+:root[data-theme="dark"] .faq__item,
+:root[data-theme="dark"] .review,
+:root[data-theme="dark"] .table-wrapper,
+:root[data-theme="dark"] .catalog-filters {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] td {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+:root[data-theme="dark"] thead th {
+    background-color: var(--color-surface-accent);
 }
 
 :root[data-theme="dark"] .form__input,
 :root[data-theme="dark"] .form__select,
 :root[data-theme="dark"] .form__textarea {
     color: var(--color-text);
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
+    border-color: var(--color-field);
+}
+
+/* Версия для слабовидящих */
+:root[data-a11y="true"] body {
+    font-size: 19px;
+    line-height: 1.65;
+    letter-spacing: 0.02em;
+}
+
+:root[data-a11y="true"] h1 { font-size: 34px; }
+:root[data-a11y="true"] h2 { font-size: 26px; }
+:root[data-a11y="true"] h3 { font-size: 21px; }
+
+:root[data-a11y="true"]:not([data-theme="dark"]) {
+    --color-bg: #ffffff;
+    --color-text: #000000;
+    --color-muted: #111111;
+    --color-primary: #003d82;
+    --color-border: #000000;
+    --color-field: #000000;
+    --color-surface: #f2f2f2;
+    --color-surface-accent: #e6eef8;
+}
+
+:root[data-a11y="true"][data-theme="dark"] {
+    --color-bg: #000000;
+    --color-text: #ffffff;
+    --color-muted: #ffffff;
+    --color-primary: #7cc0ff;
+    --color-border: #ffffff;
+    --color-field: #ffffff;
+    --color-surface: #111111;
+    --color-surface-accent: #1a2a3a;
+}
+
+:root[data-a11y="true"] a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+:root[data-a11y="true"] .button,
+:root[data-a11y="true"] .icon-btn,
+:root[data-a11y="true"] .form__input,
+:root[data-a11y="true"] .form__select,
+:root[data-a11y="true"] .form__textarea {
+    border-width: 2px;
 }
