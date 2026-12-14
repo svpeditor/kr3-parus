@@ -129,3 +129,18 @@ if (topButton) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
+
+// Промо-баннер сверху
+const promoBanner = document.querySelector('[data-promo-banner]');
+const promoClose = document.querySelector('[data-promo-close]');
+if (promoBanner) {
+    if (localStorage.getItem('parus_promo_closed') === '1') {
+        promoBanner.hidden = true;
+    }
+    if (promoClose) {
+        promoClose.addEventListener('click', function () {
+            promoBanner.hidden = true;
+            localStorage.setItem('parus_promo_closed', '1');
+        });
+    }
+}
