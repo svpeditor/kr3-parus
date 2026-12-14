@@ -868,24 +868,50 @@ dialog.modal[open] {
     flex-shrink: 0;
 }
 
+.social-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.social-bar__title {
+    font-weight: bold;
+    font-size: 16px;
+}
+
 .social-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
-    margin-top: var(--space-xs);
 }
 
 .social-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
+    gap: 8px;
+    padding: 8px 14px;
     color: var(--color-text);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     text-decoration: none;
     font-size: 14px;
+    font-weight: 500;
     background-color: var(--color-bg);
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.social-link__icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    flex-shrink: 0;
 }
 
 .social-link:hover {
@@ -966,9 +992,10 @@ dialog.modal[open] {
 
 .stat-card__value {
     margin: 0 0 4px;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: bold;
     color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
 }
 
 .stat-card__label {
@@ -997,10 +1024,24 @@ dialog.modal[open] {
     --color-field: #4b5563;
     --color-surface: #161d26;
     --color-surface-accent: #1b2838;
+    --color-danger: #ff6b6b;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
     --color-white: #161d26;
     --bs-body-bg: #0f141a;
     --bs-body-color: #e6edf3;
     --bs-border-color: #2d3640;
+}
+
+:root[data-theme="dark"] .modal__close {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+:root[data-theme="dark"] .site-header__toggle {
+    color: var(--color-primary);
+    background-color: var(--color-bg);
 }
 
 :root[data-theme="dark"] .button--primary {
