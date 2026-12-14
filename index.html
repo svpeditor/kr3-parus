@@ -6,16 +6,19 @@
     <meta name="description" content="Парус - учебный сайт парусной школы и яхт-клуба: курсы, выходы под парусом, аренда яхт.">
     <title>Парус | Парусная школа и яхт-клуб на Клязьминском водохранилище</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
     <header class="site-header" id="top">
         <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">Парус</a>
+            <a class="site-header__logo" href="index.html"><svg class="site-header__logo-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0057b8"/><path d="M30 10 L30 44 L12 44 Z" fill="#ffffff"/><path d="M34 18 L34 44 L52 44 Z" fill="#ffffff"/><rect x="10" y="48" width="44" height="4" fill="#ffffff"/></svg><span>Парус</span></a>
 
             <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
 
@@ -26,10 +29,14 @@
                     <li class="site-nav__item"><a class="site-nav__link" href="fleet.html">Флот</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="schedule.html">Расписание</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="account.html">Личный кабинет</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--profile" href="account.html" aria-label="Личный кабинет" title="Личный кабинет"><svg class="site-nav__profile-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg><span class="site-nav__profile-text">Личный кабинет</span></a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
                 </ul>
             </nav>
+            <div class="site-header__controls">
+                <button class="btn btn-outline-primary btn-sm" type="button" data-theme-toggle aria-pressed="false" title="Переключить тему">Тёмная</button>
+                <button class="btn btn-outline-primary btn-sm" type="button" data-font-toggle aria-pressed="false" title="Увеличить шрифт">A+</button>
+            </div>
         </div>
     </header>
 
@@ -50,6 +57,13 @@
                 <source type="image/webp" srcset="images/hero-mobile-480.webp 480w, images/hero-mobile.webp 800w" sizes="(min-width: 768px) 720px, 100vw">
                 <img class="hero__image" src="images/hero-mobile.jpg" srcset="images/hero-mobile-480.jpg 480w, images/hero-mobile.jpg 800w" sizes="(min-width: 768px) 720px, 100vw" width="800" height="450" alt="Яхта с белыми парусами идёт по воде">
             </picture>
+        </section>
+
+        <section class="water-conditions" aria-label="Условия на воде сегодня">
+            <span class="badge text-bg-success">Выходы открыты</span>
+            <p class="water-conditions__item"><strong>Клязьминское водохранилище:</strong> ветер 5-7 м/с (ЮЗ)</p>
+            <p class="water-conditions__item"><strong>Вода:</strong> +19 °C</p>
+            <p class="water-conditions__item"><strong>Воздух:</strong> +22 °C</p>
         </section>
 
         <section class="section" id="about">
@@ -280,7 +294,8 @@
                 <p class="site-footer__text">E-mail: <a href="mailto:info@parus-club.example">info@parus-club.example</a></p>
             </div>
         </div>
-        <p class="site-footer__copy">Учебный проект, сайт вымышленной школы. Контрольная работа №3, группа ЭФБО-07-25. Фотографии со Wikimedia Commons, авторы и лицензии указаны в README репозитория.</p>
+        <p class="site-footer__copy">© 2026 Парус. Все права защищены. Учебный проект, сайт вымышленной школы. Контрольная работа №3, группа ЭФБО-07-25. Фотографии со Wikimedia Commons, авторы и лицензии указаны в README репозитория.</p>
     </footer>
+    <button class="button button--secondary button--small back-to-top" type="button" aria-label="Наверх">Наверх</button>
 </body>
 </html>

@@ -63,3 +63,70 @@ if (filtersButton) {
         filtersButton.setAttribute('aria-expanded', isOpen);
     });
 }
+
+// Тёмная тема и размер шрифта
+const themeButton = document.querySelector('[data-theme-toggle]');
+const fontButton = document.querySelector('[data-font-toggle]');
+
+function applyTheme(theme) {
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+    }
+    if (themeButton) {
+        themeButton.setAttribute('aria-pressed', theme === 'dark');
+        themeButton.textContent = theme === 'dark' ? 'Светлая' : 'Тёмная';
+    }
+}
+
+function applyFont(font) {
+    if (font === 'large') {
+        document.documentElement.setAttribute('data-font', 'large');
+    } else {
+        document.documentElement.removeAttribute('data-font');
+    }
+    if (fontButton) {
+        fontButton.setAttribute('aria-pressed', font === 'large');
+    }
+}
+
+applyTheme(localStorage.getItem('parus_theme') || 'light');
+applyFont(localStorage.getItem('parus_font') || 'normal');
+
+if (themeButton) {
+    themeButton.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('parus_theme', next);
+        applyTheme(next);
+    });
+}
+
+if (fontButton) {
+    fontButton.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-font') === 'large' ? 'normal' : 'large';
+        localStorage.setItem('parus_font', next);
+        applyFont(next);
+    });
+}
+
+// Индикатор прокрутки и кнопка "Наверх"
+const scrollBar = document.querySelector('.scroll-progress');
+const topButton = document.querySelector('.back-to-top');
+
+window.addEventListener('scroll', function () {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollBar && docHeight > 0) {
+        scrollBar.style.width = Math.min(100, Math.round((scrollTop / docHeight) * 100)) + '%';
+    }
+    if (topButton) {
+        topButton.classList.toggle('back-to-top--visible', scrollTop > 300);
+    }
+});
+
+if (topButton) {
+    topButton.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
