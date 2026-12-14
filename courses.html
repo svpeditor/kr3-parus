@@ -41,6 +41,7 @@
             <div class="site-header__controls">
                 <button class="icon-btn" type="button" data-a11y-toggle aria-pressed="false" aria-label="Версия для слабовидящих" title="Версия для слабовидящих"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Переключить тему" title="Тёмная/светлая тема"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+                <a class="icon-btn icon-btn--fav" href="account.html#favorites" aria-label="Избранное" title="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="icon-btn__badge" data-fav-count hidden>0</span></a>
                 <a class="icon-btn" href="account.html" aria-label="Личный кабинет" title="Личный кабинет"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
             </div>
         </div>
@@ -92,6 +93,10 @@
                             <input id="filter-available" name="available" type="checkbox" value="1">
                             <label for="filter-available">Только с открытым набором</label>
                         </div>
+                        <div class="form__check">
+                            <input id="filter-favorites" name="favorites" type="checkbox" value="1">
+                            <label for="filter-favorites">Только избранное</label>
+                        </div>
                         <div class="form__actions">
                             <button class="button button--primary" type="submit">Применить</button>
                             <button class="button button--secondary" type="reset">Сбросить</button>
@@ -108,7 +113,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/small-sloop-480.webp 480w, images/small-sloop.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/small-sloop.jpg" srcset="images/small-sloop-480.jpg 480w, images/small-sloop.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Небольшая белая яхта на воде у берега">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-1" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Для новичков</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=1">Азы парусного спорта</a></h3>
@@ -128,7 +134,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/bow-view-480.webp 480w, images/bow-view.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/bow-view.jpg" srcset="images/bow-view-480.jpg 480w, images/bow-view.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Вид с борта на паруса и воду">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-2" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Для новичков</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=2">Интенсив на выходные</a></h3>
@@ -148,7 +155,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/laser-480.webp 480w, images/laser.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/laser.jpg" srcset="images/laser-480.jpg 480w, images/laser.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Спортсмен на одиночной лодке с красным парусом" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-3" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Для новичков</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=3">Занятие на лодке Лазер</a></h3>
@@ -168,7 +176,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/cruiser-a-480.webp 480w, images/cruiser-a.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/cruiser-a.jpg" srcset="images/cruiser-a-480.jpg 480w, images/cruiser-a.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Килевая яхта под парусами на озере" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-4" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Шкипер</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=4">Шкипер-прибрежник</a></h3>
@@ -188,7 +197,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/cruiser-c-480.webp 480w, images/cruiser-c.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/cruiser-c.jpg" srcset="images/cruiser-c-480.jpg 480w, images/cruiser-c.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Яхта с белыми парусами идёт по спокойной воде" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-5" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Шкипер</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=5">Навигация и работа с картой</a></h3>
@@ -208,7 +218,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/cruiser-b-480.webp 480w, images/cruiser-b.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/cruiser-b.jpg" srcset="images/cruiser-b-480.jpg 480w, images/cruiser-b.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Прогулочная яхта идёт под парусами" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-6" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Шкипер</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=6">Швартовка и управление под мотором</a></h3>
@@ -228,7 +239,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/optimist-beach-480.webp 480w, images/optimist-beach.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/optimist-beach.jpg" srcset="images/optimist-beach-480.jpg 480w, images/optimist-beach.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Детские лодки с разноцветными парусами на песчаном берегу" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-7" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Детская группа</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=7">Детская группа 7-10 лет</a></h3>
@@ -248,7 +260,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/optimist-group-480.webp 480w, images/optimist-group.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/optimist-group.jpg" srcset="images/optimist-group-480.jpg 480w, images/optimist-group.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Группа маленьких парусных лодок на воде" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-8" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Детская группа</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=8">Юный капитан 11-14 лет</a></h3>
@@ -268,7 +281,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/regatta-fd-480.webp 480w, images/regatta-fd.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/regatta-fd.jpg" srcset="images/regatta-fd-480.jpg 480w, images/regatta-fd.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Три гоночные лодки с белыми парусами идут по дистанции" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-9" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Регатный</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=9">Подготовка к клубной регате</a></h3>
@@ -288,7 +302,8 @@
                         <picture class="product-card__picture">
                             <source type="image/webp" srcset="images/racer-red-480.webp 480w, images/racer-red.webp 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw">
                             <img class="product-card__image" src="images/racer-red.jpg" srcset="images/racer-red-480.jpg 480w, images/racer-red.jpg 800w" sizes="(min-width: 1200px) 260px, (min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Гоночная яхта с красным спинакером" loading="lazy">
-                        </picture>
+                                                <button class="fav-btn" type="button" data-fav-btn data-fav-key="course-10" aria-pressed="false" aria-label="Добавить в избранное" title="Добавить в избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+                    </picture>
                         <div class="product-card__body">
                             <p class="product-card__category">Регатный</p>
                             <h3 class="product-card__title"><a class="product-card__link" href="course.html?id=10">Тактика гонки и работа экипажа</a></h3>

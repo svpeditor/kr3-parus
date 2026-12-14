@@ -1015,6 +1015,146 @@ dialog.modal[open] {
     border-color: var(--color-border);
 }
 
+/* Увеличение фото при наведении мыши */
+.hero__picture,
+.split__picture,
+.product-card__picture {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__picture,
+.split__picture {
+    border-radius: var(--radius-md);
+}
+
+.hero__image,
+.split__image,
+.product-card__image {
+    transition: transform 0.35s ease;
+    will-change: transform;
+}
+
+.hero__picture:hover .hero__image,
+.split__picture:hover .split__image,
+.product-card__picture:hover .product-card__image {
+    transform: scale(1.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__image,
+    .split__image,
+    .product-card__image {
+        transition: none;
+    }
+    .hero__picture:hover .hero__image,
+    .split__picture:hover .split__image,
+    .product-card__picture:hover .product-card__image {
+        transform: none;
+    }
+}
+
+/* Избранное: кнопка на карточке и значок в шапке */
+.fav-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: #333333;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fav-btn:hover {
+    transform: scale(1.08);
+    color: #e11d48;
+    border-color: #e11d48;
+}
+
+.fav-btn[aria-pressed="true"] {
+    color: #e11d48;
+    border-color: #e11d48;
+    background-color: #ffffff;
+}
+
+.fav-btn svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.icon-btn--fav {
+    position: relative;
+}
+
+.icon-btn__badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #e11d48;
+    border-radius: 999px;
+}
+
+.icon-btn__badge[hidden] {
+    display: none;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+    .favorites-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .favorites-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.favorites-empty {
+    padding: var(--space-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+}
+
+:root[data-theme="dark"] .fav-btn {
+    color: #e6edf3;
+    background-color: rgba(22, 29, 38, 0.9);
+    border-color: var(--color-border);
+}
+
+:root[data-theme="dark"] .fav-btn[aria-pressed="true"] {
+    color: #fb7185;
+    border-color: #fb7185;
+    background-color: #161d26;
+}
+
 /* Тёмная тема */
 :root[data-theme="dark"] {
     --color-bg: #0f141a;
