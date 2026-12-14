@@ -894,6 +894,20 @@ dialog.modal[open] {
     background-color: var(--color-surface-accent);
 }
 
+.site-footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.site-footer__contact-icon {
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
 /* Тёмная тема */
 :root[data-theme="dark"] {
     --color-bg: #0f141a;
