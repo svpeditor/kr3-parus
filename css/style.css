@@ -83,7 +83,9 @@ a:hover {
 button--primary (основная) или button--secondary (второстепенная).
 */
 .button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: var(--space-sm) var(--space-md);
     font: inherit;
     text-align: center;
